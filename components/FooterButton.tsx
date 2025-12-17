@@ -6,13 +6,26 @@ type FooterButtonProps = {
   title: string;
   onPress(): void;
   secondary?: boolean;
+  disabled?: boolean;
 };
 
-export function FooterButton({ title, onPress, secondary }: FooterButtonProps) {
+export function FooterButton({
+  title,
+  onPress,
+  secondary,
+  disabled = false,
+}: FooterButtonProps) {
   return (
     <Pressable
-      style={[styles.footerButton, secondary && styles.secondary]}
-      onPress={onPress}
+      style={[
+        styles.footerButton,
+        secondary && styles.secondary,
+        disabled && styles.disabled,
+      ]}
+      onPress={disabled ? undefined : onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
     >
       <Text style={styles.title}>{title}</Text>
     </Pressable>
@@ -31,6 +44,9 @@ const styles = StyleSheet.create({
   },
   secondary: {
     backgroundColor: colors.primary + "AA",
+  },
+  disabled: {
+    opacity: 0.6,
   },
   title: {
     fontSize: fontSizes.lg,
